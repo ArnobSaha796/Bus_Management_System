@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIUB Bus Management System — MySQL ER Diagram (aiub_bms)</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f4f6f9; color: #0f172a; margin: 0; padding: 32px; }
+    .header { max-width: 1280px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #003865; padding-bottom: 14px; }
+    .header h1 { margin: 0; font-size: 24px; color: #003865; }
+    .header p { margin: 4px 0 0; font-size: 13.5px; color: #475569; }
+    .badge { background: #003865; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .er-canvas { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .entity { background: #fff; border: 2px solid #003865; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,56,101,0.08); }
+    .entity-title { background: #003865; color: #fff; padding: 10px 14px; font-weight: 800; font-size: 14px; font-family: 'JetBrains Mono', monospace; display: flex; justify-content: space-between; }
+    .entity-title span { color: #ffc107; font-size: 11px; }
+    .cols { list-style: none; margin: 0; padding: 8px 0; font-size: 12.5px; font-family: 'JetBrains Mono', monospace; }
+    .cols li { padding: 4px 14px; display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; }
+    .cols li:last-child { border-bottom: none; }
+    .pk { color: #b45309; font-weight: 700; }
+    .fk { color: #0284c7; font-weight: 700; }
+    .type { color: #64748b; font-size: 11px; }
+    .rel-box { max-width: 1280px; margin: 24px auto 0; background: #fff; border-radius: 10px; padding: 18px 22px; border-left: 5px solid #f5a623; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+    .rel-box h2 { margin: 0 0 10px; font-size: 16px; color: #003865; }
+    .rel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; font-size: 13px; font-family: 'JetBrains Mono', monospace; color: #334155; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>AIUB Bus Management System — Working ER Diagram</h1>
+      <p>CSC 3215 Web Technologies &middot; Database: <strong>aiub_bms</strong> (MySQL / MariaDB InnoDB with Foreign Keys)</p>
+    </div>
+    <span class="badge">10 Relational Tables &middot; 3NF</span>
+  </div>
+
+  <div class="er-canvas">
+    <div class="entity">
+      <div class="entity-title">users <span>PK: id</span></div>
+      <ul class="cols">
+        <li><span class="pk">PK id</span><span class="type">INT AI</span></li>
+        <li><span>role</span><span class="type">ENUM</span></li>
+        <li><span>full_name</span><span class="type">VARCHAR(120)</span></li>
+        <li><span>student_id</span><span class="type">VARCHAR(20) UQ</span></li>
+        <li><span>staff_id</span><span class="type">VARCHAR(30) UQ</span></li>
+        <li><span>email</span><span class="type">VARCHAR(120) UQ</span></li>
+        <li><span>phone</span><span class="type">VARCHAR(30)</span></li>
+        <li><span class="fk">FK bus_id</span><span class="type">INT → buses.id</span></li>
+        <li><span>assigned_bus</span><span class="type">VARCHAR(50)</span></li>
+        <li><span>pickup_point</span><span class="type">VARCHAR(120)</span></li>
+        <li><span>linked_student_id</span><span class="type">VARCHAR(20)</span></li>
+        <li><span>password_hash</span><span class="type">VARCHAR(255)</span></li>
+        <li><span>pin_hash</span><span class="type">VARCHAR(255)</span></li>
+        <li><span>remember_token_hash</span><span class="type">VARCHAR(255)</span></li>
+        <li><span>status</span><span class="type">ENUM</span></li>
+      </ul>
+    </div>
+
+    <div class="entity">
+      <div class="entity-title">buses <span>PK: id</span></div>
+      <ul class="cols">
+        <li><span class="pk">PK id</span><span class="type">INT AI</span></li>
+        <li><span>bus_number</span><span class="type">VARCHAR(50) UQ</span></li>
+        <li><span>plate_number</span><span class="type">VARCHAR(60)</span></li>
+        <li><span>seat_capacity</span><span class="type">INT</span></li>
+        <li><span>reserved_seats</span><span class="type">INT</span></li>
+        <li><span>status</span><span class="type">ENUM</span></li>
+      </ul>
+    </div>
+
+    <div class="entity">
+      <div class="entity-title">drivers <span>PK: id</span></div>
+      <ul class="cols">
+        <li><span class="pk">PK id</span><span class="type">INT AI</span></li>
+        <li><span>full_name</span><span class="type">VARCHAR(120)</span></li>
+        <li><span>phone</span><span class="type">VARCHAR(30)</span></li>
+        <li><span>helper_phone</span><span class="type">VARCHAR(30)</span></li>
+        <li><span>license_number</span><span class="type">VARCHAR(60) UQ</span></li>
+        <li><span class="fk">FK bus_id</span><span class="type">INT → buses.id</span></li>
+        <li><span>assigned_bus</span><span class="type">VARCHAR(50)</span></li>
+      </ul>
+    </div>
+
+    <div class="entity">
+      <div class="entity-title">routes <span>PK: id</span></div>
+      <ul class="cols">
+        <li><span class="pk">PK id</span><span class="type">INT AI</span></li>
+        <li><span>route_code</span><span class="type">VARCHAR(20) UQ</span></li>
+        <li><span>name</span><span class="type">VARCHAR(180) UQ</span></li>
+        <li><span>start_point</span><span class="type">VARCHAR(80)</span></li>
+        <li><span>end_point</span><span class="type">VARCHAR(80)</span></li>
+        <li><span>stops</span><span class="type">TEXT</span></li>
+      </ul>
+    </div>
+
+    <div class="entity">
+      <div class="entity-title">pickup_points <span>PK: id</span></div>
+      <ul class="cols">
+        <li><span class="pk">PK id</span><span class="type">INT AI</span></li>
+        <li><span>name</span><span class="type">VARCHAR(120)</span></li>
+        <li><span>description</span><span class="type">VARCHAR(255)</span></li>
+        <li><span class="fk">FK route_id</span><span class="type">INT → routes.id</span></li>
+        <li><span>route_name</span><span class="type">VARCHAR(180)</span></li>
+      </ul>
+    </div>
+
+    <div class="entity">
+      <div class="entity-title">schedules <span>PK: id</span></div>
+      <ul class="cols">
+        <li><span class="pk">PK id</span><span class="type">INT AI</span></li>
+        <li><span>days_of_week</span><span class="type">VARCHAR(60)</span></li>
+        <li><span>departure_time</span><span class="type">VARCHAR(20)</span></li>
+        <li><span>return_time</span><span class="type">VARCHAR(20)</span></li>
+        <li><span class="fk">FK bus_id</span><span class="type">INT → buses.id</span></li>
+        <li><span>bus_number</span><span class="type">VARCHAR(50)</span></li>
+        <li><span class="fk">FK route_id</span><span class="type">INT → routes.id</span></li>
+        <li><span>route_name</span><span class="type">VARCHAR(180)</span></li>
+      </ul>
+    </div>
+
+    <div class="entity">
+      <div class="entity-title">bus_passes <span>PK: id</span></div>
+      <ul class="cols">
+        <li><span class="pk">PK id</span><span class="type">INT AI</span></li>
+        <li><span>pass_code</span><span class="type">VARCHAR(40) UQ</span></li>
+        <li><span class="fk">FK user_id</span><span class="type">INT → users.id</span></li>
+        <li><span>student_id</span><span class="type">VARCHAR(20)</span></li>
+        <li><span>student_email</span><span class="type">VARCHAR(120)</span></li>
+        <li><span>student_name</span><span class="type">VARCHAR(120)</span></li>
+        <li><span class="fk">FK bus_id</span><span class="type">INT → buses.id</span></li>
+        <li><span>bus_number</span><span class="type">VARCHAR(50)</span></li>
+        <li><span>pass_type</span><span class="type">VARCHAR(80)</span></li>
+        <li><span>valid_from / valid_until</span><span class="type">VARCHAR(30)</span></li>
+        <li><span>trx_id / price</span><span class="type">VARCHAR</span></li>
+        <li><span>status</span><span class="type">ENUM</span></li>
+        <li><span>payment_verified</span><span class="type">TINYINT(1)</span></li>
+      </ul>
+    </div>
+
+    <div class="entity">
+      <div class="entity-title">bookings <span>PK: id</span></div>
+      <ul class="cols">
+        <li><span class="pk">PK id</span><span class="type">INT AI</span></li>
+        <li><span class="fk">FK user_id</span><span class="type">INT → users.id</span></li>
+        <li><span class="fk">FK schedule_id</span><span class="type">INT → schedules.id</span></li>
+        <li><span>student_id</span><span class="type">VARCHAR(20)</span></li>
+        <li><span>student_email</span><span class="type">VARCHAR(120)</span></li>
+        <li><span>booking_date</span><span class="type">DATE</span></li>
+        <li><span>route_name</span><span class="type">VARCHAR(180)</span></li>
+        <li><span>bus_number</span><span class="type">VARCHAR(50)</span></li>
+        <li><span>departure_time</span><span class="type">VARCHAR(20)</span></li>
+        <li><span>seat_number</span><span class="type">VARCHAR(20)</span></li>
+        <li><span>status</span><span class="type">ENUM</span></li>
+      </ul>
+    </div>
+
+    <div class="entity">
+      <div class="entity-title">notifications <span>PK: id</span></div>
+      <ul class="cols">
+        <li><span class="pk">PK id</span><span class="type">INT AI</span></li>
+        <li><span class="fk">FK created_by</span><span class="type">INT → users.id</span></li>
+        <li><span>title</span><span class="type">VARCHAR(180)</span></li>
+        <li><span>message</span><span class="type">TEXT</span></li>
+        <li><span>audience</span><span class="type">VARCHAR(140)</span></li>
+        <li><span>alert_type</span><span class="type">VARCHAR(50)</span></li>
+        <li><span>sent_time</span><span class="type">VARCHAR(60)</span></li>
+        <li><span>delivery_status</span><span class="type">VARCHAR(140)</span></li>
+        <li><span>is_unread</span><span class="type">TINYINT(1)</span></li>
+      </ul>
+    </div>
+
+    <div class="entity">
+      <div class="entity-title">feedback_sos <span>PK: id</span></div>
+      <ul class="cols">
+        <li><span class="pk">PK id</span><span class="type">INT AI</span></li>
+        <li><span class="fk">FK user_id</span><span class="type">INT → users.id</span></li>
+        <li><span class="fk">FK bus_id</span><span class="type">INT → buses.id</span></li>
+        <li><span>submitted_by_name</span><span class="type">VARCHAR(120)</span></li>
+        <li><span>submitted_by_email</span><span class="type">VARCHAR(120)</span></li>
+        <li><span>category</span><span class="type">ENUM</span></li>
+        <li><span>bus_number</span><span class="type">VARCHAR(50)</span></li>
+        <li><span>location</span><span class="type">VARCHAR(140)</span></li>
+        <li><span>description</span><span class="type">TEXT</span></li>
+        <li><span>status</span><span class="type">ENUM</span></li>
+        <li><span>resolution_note</span><span class="type">TEXT</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rel-box">
+    <h2>Foreign Key Relationships (1:N Cardinalities)</h2>
+    <div class="rel-grid">
+      <div>buses (1) ────&lt; (N) drivers [drivers.bus_id → buses.id]</div>
+      <div>buses (1) ────&lt; (N) schedules [schedules.bus_id → buses.id]</div>
+      <div>routes (1) ───&lt; (N) pickup_points [pickup_points.route_id → routes.id]</div>
+      <div>routes (1) ───&lt; (N) schedules [schedules.route_id → routes.id]</div>
+      <div>buses (1) ────&lt; (N) users [users.bus_id → buses.id]</div>
+      <div>users (1) ────&lt; (N) bus_passes [bus_passes.user_id → users.id]</div>
+      <div>buses (1) ────&lt; (N) bus_passes [bus_passes.bus_id → buses.id]</div>
+      <div>users (1) ────&lt; (N) bookings [bookings.user_id → users.id]</div>
+      <div>schedules (1) ─&lt; (N) bookings [bookings.schedule_id → schedules.id]</div>
+      <div>users (1) ────&lt; (N) notifications [notifications.created_by → users.id]</div>
+      <div>users (1) ────&lt; (N) feedback_sos [feedback_sos.user_id → users.id]</div>
+      <div>buses (1) ────&lt; (N) feedback_sos [feedback_sos.bus_id → buses.id]</div>
+    </div>
+  </div>
+</body>
+</html>
