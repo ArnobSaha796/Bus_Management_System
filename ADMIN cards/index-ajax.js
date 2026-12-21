@@ -20,6 +20,13 @@ async function refreshAdminDashboardStats() {
     };
 
     setPill('passes', d.pendingPasses + ' Pending · ' + d.totalPasses + ' Total', d.pendingPasses > 0 ? 'warning' : '');
+    if (typeof d.activeBuses !== 'undefined') {
+      setPill('buses', d.activeBuses + ' Active · ' + d.totalBuses + ' Registered', '');
+      setPill('drivers', d.totalDrivers + ' Assigned Drivers', '');
+      setPill('routes', d.totalRoutes + ' Active Routes', '');
+      setPill('pickupPoints', d.totalPickups + ' Designated Stops', '');
+      setPill('schedules', d.totalScheds + ' Scheduled Trips', '');
+    }
     setPill('accounts', d.pendingAccs + ' Pending · ' + d.totalAccs + ' Accounts', d.pendingAccs > 0 ? 'warning' : '');
     setPill('notifications', d.totalNotifs + ' Broadcasts Logged', '');
     setPill(
